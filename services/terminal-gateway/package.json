@@ -1,0 +1,16 @@
+{
+    "name": "devspace-terminal-gateway",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "description": "Secure WebSocket terminal gateway for DevSpace isolated workspaces.",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node --watch server.js"
+    },
+    "dependencies": {
+        "node-pty": "^1.1.0",
+        "ws": "^8.23.1"
+    }
+}

@@ -1,0 +1,16 @@
+{
+    "name": "devspace-collab-server",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "description": "Yjs/Hocuspocus collaboration server for DevSpace with Laravel persistence.",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node --watch server.js"
+    },
+    "dependencies": {
+        "@hocuspocus/server": "^4.9.0",
+        "yjs": "^13.6.33"
+    }
+}

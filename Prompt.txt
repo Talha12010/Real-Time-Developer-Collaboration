@@ -1,0 +1,465 @@
+# Project: DevSpace – Cloud-Based Real-Time Developer Collaboration Platform
+
+Act as a Senior Software Architect, Senior Laravel Developer, Cloud Infrastructure Engineer, and UI/UX Designer with 10+ years of professional experience.
+
+Build a complete, production-ready, cloud-based real-time developer collaboration platform called **DevSpace**.
+
+The platform should allow multiple developers to collaborate on the same software project remotely, write code together, communicate, manage tasks, execute commands in cloud terminals, and deploy applications without requiring local development environments.
+
+This must be a fully functional application, not just a UI prototype.
+
+# 1. Technology Stack
+
+Backend:
+- Laravel (latest stable version)
+- PHP
+- Laravel Sanctum for API authentication
+- Laravel Reverb for WebSocket communication
+- Laravel Queues and Events
+- MySQL as the primary database
+- Redis for caching, queues, and real-time coordination
+
+Frontend:
+- React
+- TypeScript
+- Inertia.js or a well-structured API-driven architecture
+- Tailwind CSS
+- Monaco Editor (VS Code-like code editor)
+- Zustand for state management
+
+Real-time communication:
+- Laravel Reverb / WebSockets
+- Socket.IO only if a separate Node.js service is genuinely needed
+- WebRTC for audio and video meetings
+- Yjs or an equivalent CRDT solution for collaborative editing
+
+Cloud infrastructure:
+- Docker for isolated development environments
+- Cloud-based workspace provisioning
+- Cloud storage for project files
+- Cloud server integration
+- Nginx reverse proxy
+- Queue workers
+- Automated deployment pipelines
+
+# 2. User Authentication and Organizations
+
+Implement:
+- Registration and login.
+- Email verification.
+- Password recovery.
+- User profiles and avatars.
+- Organization creation.
+- Team invitations.
+- Role-based permissions.
+- Admin, project owner, developer, and viewer roles.
+- Personal and organization workspaces.
+
+# 3. Real-Time Collaborative Code Editor
+
+Build a browser-based code editor using Monaco Editor.
+
+Features:
+- Multiple developers editing the same files simultaneously.
+- Live cursor positions.
+- Display the names and avatars of active collaborators.
+- Real-time code synchronization.
+- Syntax highlighting.
+- File explorer.
+- Multiple open editor tabs.
+- Code search.
+- Find and replace.
+- Auto-save.
+- File creation, deletion, and renaming.
+- Support popular programming languages.
+- Collaborative editing without overwriting other developers' changes.
+- Show who is currently editing each file.
+
+Implement proper conflict resolution using Yjs or CRDT technology.
+
+# 4. Cloud-Based Development Environment
+
+This is one of the most important modules.
+
+Every project should have its own cloud-based development environment.
+
+When a user creates a project:
+1. Provision a dedicated isolated cloud workspace.
+2. Create its project filesystem.
+3. Configure the development environment.
+4. Connect the browser-based code editor to that environment.
+5. Allow authorized team members to access the same workspace.
+
+Support:
+- PHP and Laravel.
+- Node.js and React.
+- Python.
+- Java.
+- C# / .NET.
+- HTML, CSS, and JavaScript.
+- Git.
+
+Allow configurable runtime versions and project dependencies.
+
+Users should not need to install development tools on their personal computers.
+
+# 5. Built-in Cloud Terminal
+
+Build a real interactive terminal directly inside the browser.
+
+The terminal should resemble the integrated terminal in VS Code.
+
+Features:
+- Multiple terminal tabs.
+- Terminal sessions for each project.
+- Execute commands in the project's cloud environment.
+- Display real-time command output.
+- Keyboard input support.
+- Command history.
+- Working directory navigation.
+- Environment variable support.
+- Process management.
+- Start and stop development servers.
+- Run npm, composer, artisan, pip, git, and other supported commands.
+- Support interactive commands.
+- Terminal resizing.
+- Terminal session reconnection.
+- Display running processes and their status.
+
+IMPORTANT SECURITY REQUIREMENTS:
+
+- Never execute terminal commands directly on the Laravel host server.
+- Run commands inside isolated project containers.
+- Implement resource limits for CPU, RAM, storage, and execution time.
+- Restrict access to project files according to user permissions.
+- Prevent container escape and unauthorized host access.
+- Never expose cloud infrastructure credentials to the browser.
+- Validate and authorize all terminal connections.
+- Log terminal activity for auditing.
+
+Use WebSockets for interactive terminal communication and a secure container execution service.
+
+# 6. Real-Time Chat System
+
+Implement:
+- One-to-one messaging.
+- Project group chat.
+- Organization channels.
+- Real-time messages.
+- Message editing and deletion.
+- File and image sharing.
+- Message replies.
+- Emoji reactions.
+- Typing indicators.
+- Online/offline status.
+- Read receipts.
+- Search messages.
+- Message notifications.
+
+# 7. Video and Audio Meetings
+
+Build an integrated video conferencing system using WebRTC.
+
+Features:
+- Audio calls.
+- Video meetings.
+- Screen sharing.
+- Microphone controls.
+- Camera controls.
+- Participant list.
+- Meeting chat.
+- Meeting links.
+- Join and leave meetings.
+- Multiple participants.
+- Mute and unmute.
+- Meeting permissions.
+
+Use a suitable signaling server and STUN/TURN infrastructure. Do not assume WebRTC alone provides reliable connectivity through all networks.
+
+# 8. Project and Task Management
+
+Build a complete project management system.
+
+Features:
+- Create projects.
+- Create tasks and subtasks.
+- Assign tasks to developers.
+- Task deadlines.
+- Task priorities.
+- Task statuses.
+- Kanban boards.
+- Drag-and-drop task management.
+- Comments and attachments.
+- Activity tracking.
+- Project milestones.
+- Project progress.
+- Sprint management.
+- Team workload overview.
+
+Task statuses:
+- Backlog
+- To Do
+- In Progress
+- In Review
+- Completed
+
+# 9. Git and Version Control Integration
+
+Integrate Git directly into the platform.
+
+Features:
+- Connect GitHub repositories.
+- Clone repositories into cloud workspaces.
+- Create branches.
+- Switch branches.
+- Commit changes.
+- Push and pull.
+- View commit history.
+- View file differences.
+- Create pull requests.
+- Review code changes.
+- Merge branches.
+- Resolve merge conflicts.
+- Display Git status inside the editor.
+
+Users should be able to work with Git without leaving the platform.
+
+# 10. Live Preview and Application Deployment
+
+Every project should have its own preview environment.
+
+Features:
+- Start development servers.
+- Generate secure preview URLs.
+- Display application previews inside the dashboard.
+- Support frontend and backend projects.
+- Configure ports.
+- Manage environment variables.
+- Build applications.
+- Deploy applications.
+- View deployment logs.
+- Roll back deployments.
+- Manage domains and SSL certificates.
+
+Use secure reverse proxy routing for project preview URLs.
+
+# 11. Real-Time Notifications
+
+Implement notifications for:
+- New messages.
+- Project invitations.
+- Task assignments.
+- Task updates.
+- Mentions.
+- Code collaboration activity.
+- Pull request reviews.
+- Deployment status.
+- Meeting invitations.
+
+Include in-app notifications, unread counters, and configurable email notifications.
+
+# 12. Dashboard and Analytics
+
+Create a professional dashboard showing:
+
+- Active projects.
+- Team members.
+- Recent activity.
+- Assigned tasks.
+- Pending reviews.
+- Active cloud workspaces.
+- Running terminals.
+- Current deployments.
+- Upcoming deadlines.
+- Team productivity statistics.
+
+# 13. UI/UX Design Requirements
+
+Create a professional developer-focused interface inspired by the usability of VS Code, Linear, GitHub, and modern SaaS platforms.
+
+Design direction:
+- Clean and modern interface.
+- Professional light theme as default.
+- Optional dark theme.
+- Carefully balanced colors.
+- Minimal unnecessary empty space.
+- Responsive layouts.
+- Consistent typography.
+- Smooth transitions.
+- Well-organized navigation.
+- Professional icons.
+- Proper loading states.
+- Empty states.
+- Error handling.
+- Confirmation dialogs.
+
+Main application layout:
+
+Left sidebar:
+- Dashboard
+- Projects
+- Organizations
+- Messages
+- Meetings
+- Tasks
+- Notifications
+- Settings
+
+Project workspace layout:
+- File explorer on the left.
+- Code editor in the center.
+- Terminal at the bottom.
+- Collaboration and team panel on the right.
+- Top toolbar with project name, Git controls, run button, and preview button.
+
+# 14. Database Architecture
+
+Use MySQL.
+
+Create properly normalized database tables for:
+- users
+- organizations
+- organization_members
+- projects
+- project_members
+- workspaces
+- workspace_sessions
+- workspace_resources
+- files
+- chats
+- chat_messages
+- message_attachments
+- meetings
+- meeting_participants
+- tasks
+- task_comments
+- task_attachments
+- notifications
+- git_repositories
+- git_commits
+- deployments
+- deployment_logs
+- environment_variables
+- audit_logs
+
+Add foreign keys, indexes, unique constraints, appropriate relationships, and database migrations.
+
+Do not store passwords, private SSH keys, or sensitive credentials in plain text.
+
+# 15. Backend Architecture
+
+Follow professional Laravel architecture.
+
+Requirements:
+- Controllers should remain lightweight.
+- Use Form Requests for validation.
+- Use Services for business logic.
+- Use Events and Listeners for real-time updates.
+- Use Jobs for background operations.
+- Use Policies and Gates for permissions.
+- Use API Resources for structured responses.
+- Use database transactions where required.
+- Implement proper exception handling.
+- Implement rate limiting.
+- Add comprehensive logging.
+- Create reusable components.
+- Follow SOLID principles.
+
+# 16. Cloud Infrastructure and Scalability
+
+The platform must operate entirely through cloud infrastructure.
+
+Requirements:
+- Cloud-hosted Laravel application.
+- Cloud-hosted MySQL database.
+- Redis infrastructure.
+- WebSocket server.
+- Isolated cloud development containers.
+- Cloud file storage.
+- Secure terminal gateway.
+- Background workers.
+- Automated backups.
+- Monitoring and logging.
+- HTTPS everywhere.
+- Horizontal scaling support.
+
+Make the infrastructure provider-independent where practical.
+
+Design an infrastructure adapter so that cloud providers can be integrated without rewriting application logic.
+
+Support deployment to providers such as AWS, Azure, Google Cloud, or compatible infrastructure.
+
+Do not assume that cloud resources are unlimited or free. Implement resource quotas and configurable billing limits.
+
+# 17. Testing and Security
+
+Implement:
+- Authentication tests.
+- Authorization tests.
+- API tests.
+- Database tests.
+- Real-time collaboration tests.
+- Terminal isolation tests.
+- Workspace provisioning tests.
+- Git integration tests.
+- Deployment tests.
+- WebRTC connection tests.
+
+Follow secure development practices:
+- Prevent SQL injection.
+- Prevent XSS and CSRF.
+- Validate uploads.
+- Enforce access control.
+- Protect WebSocket connections.
+- Secure terminal execution.
+- Encrypt sensitive credentials.
+- Prevent unauthorized workspace access.
+
+# 18. Development Instructions
+
+Work in phases.
+
+Phase 1: Architecture, requirements, database design, and infrastructure planning.
+
+Phase 2: Laravel backend, authentication, organizations, and project management.
+
+Phase 3: React frontend and dashboard.
+
+Phase 4: Real-time collaborative editor.
+
+Phase 5: Cloud workspace provisioning and built-in terminal.
+
+Phase 6: Chat, audio, and video meetings.
+
+Phase 7: Git integration.
+
+Phase 8: Live preview and deployment.
+
+Phase 9: Notifications, testing, optimization, and security.
+
+Before implementation:
+1. Analyze the entire architecture.
+2. Define the database schema.
+3. Define API endpoints.
+4. Define frontend component structure.
+5. Define WebSocket events.
+6. Define cloud workspace architecture.
+7. Define container security.
+8. Prepare a detailed implementation roadmap.
+
+Do not generate the entire application in one enormous file.
+
+Build modular, maintainable code with proper folder structures.
+
+Do not use fake terminal output, simulated collaboration, placeholder buttons, or hardcoded dashboard data.
+
+Every feature must have a working backend integration.
+
+After each phase:
+- Run tests.
+- Fix errors.
+- Verify functionality.
+- Document completed features.
+- Continue to the next phase.
+
+The final goal is to deliver a fully functional, secure, scalable cloud-based collaborative development platform where developers can work together on real software projects, edit code simultaneously, communicate through chat and video, manage tasks, use their own cloud terminals, and deploy applications directly from the browser.
