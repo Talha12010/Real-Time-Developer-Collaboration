@@ -81,8 +81,9 @@ export default function Register() {
                             value={data.password}
                             onChange={(e) => setData('password', e.target.value)}
                             disabled={processing}
-                            placeholder="Password"
+                            placeholder="At least 8 characters"
                         />
+                        <p className="text-xs text-slate-500">Use 8+ characters with uppercase, lowercase, and a number.</p>
                         <InputError message={errors.password} />
                     </div>
 
