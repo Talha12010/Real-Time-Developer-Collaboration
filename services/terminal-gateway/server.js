@@ -154,8 +154,10 @@ function spawnShell(runtime, cols, rows) {
         throw new Error('Workspace container is not running. Start the workspace first.');
     }
 
-    const shell = process.platform === 'win32' ? 'powershell.exe' : process.env.WORKSPACE_SHELL || 'bash';
-    const args = process.platform === 'win32' ? ['-NoLogo'] : ['-l'];
+    const shell = process.platform === 'win32'
+        ? (process.env.WORKSPACE_SHELL || 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe')
+        : (process.env.WORKSPACE_SHELL || 'bash');
+    const args = process.platform === 'win32' ? ['-NoLogo', '-NoProfile'] : ['-l'];
     const cwd = workspace.root_path && fs.existsSync(workspace.root_path) ? workspace.root_path : os.tmpdir();
 
     return pty.spawn(shell, args, {
