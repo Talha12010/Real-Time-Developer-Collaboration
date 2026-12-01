@@ -12,9 +12,9 @@ class WorkspaceController extends Controller
 {
     public function __construct(private WorkspaceManager $manager) {}
 
-    public function runtime(Workspace $workspace): JsonResponse
+    public function runtime(int $workspace): JsonResponse
     {
-        $workspace->load('project:id,name,language,framework');
+        $workspace = Workspace::query()->with('project:id,name,language,framework')->findOrFail($workspace);
 
         $driver = $this->manager->driverFor($workspace);
         $rootPath = method_exists($driver, 'root') ? $driver->root($workspace) : null;
@@ -26,7 +26,9 @@ class WorkspaceController extends Controller
                 'name' => $workspace->name,
                 'driver' => $workspace->driver,
                 'runtime' => $workspace->runtime,
-                'status' => $workspace->status->value,
+                'status' => is_object($workspace->status) && property_exists($workspace->status, 'value')
+                    ? $workspace->status->value
+                    : (string) ($workspace->status ?? 'provisioning'),
                 'container_id' => $workspace->container_id,
                 'root_path' => $rootPath,
                 'port' => $workspace->port,
@@ -36,10 +38,16 @@ class WorkspaceController extends Controller
         ]);
     }
 
-    public function heartbeat(Workspace $workspace, Request $request): JsonResponse
+    public function heartbeat(int $workspace, Request $request): JsonResponse
     {
+        $workspace = Workspace::query()->findOrFail($workspace);
+
         $workspace->forceFill(['last_activity_at' => now()])->save();
 
-        return response()->json(['ok' => true, 'status' => $workspace->status->value]);
+        $status = is_object($workspace->status) && property_exists($workspace->status, 'value')
+            ? $workspace->status->value
+            : (string) ($workspace->status ?? 'provisioning');
+
+        return response()->json(['ok' => true, 'status' => $status]);
     }
 }

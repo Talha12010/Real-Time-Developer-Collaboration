@@ -55,7 +55,7 @@ export default function ProjectsIndex({ projects }: { projects: ProjectSummary[]
         const result = await mutate(
             {
                 ...form,
-                organization_id: form.organization_id || undefined,
+                organization_id: form.organization_id && form.organization_id !== 'personal' ? form.organization_id : undefined,
                 repository_url: form.repository_url || undefined,
                 description: form.description || undefined,
             },

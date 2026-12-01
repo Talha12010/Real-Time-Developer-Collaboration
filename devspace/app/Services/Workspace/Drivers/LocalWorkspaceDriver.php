@@ -23,7 +23,16 @@ class LocalWorkspaceDriver implements WorkspaceDriver
 
     public function root(Workspace $workspace): string
     {
-        return rtrim((string) config('devspace.workspace.root'), '/\\').DIRECTORY_SEPARATOR.$workspace->id;
+        $root = rtrim((string) config('devspace.workspace.root'), '/\\');
+        $isAbsolute = str_starts_with($root, '/')
+            || str_starts_with($root, '\\\\')
+            || preg_match('/^[A-Za-z]:[\\\\\/]/', $root) === 1;
+
+        if (! $isAbsolute) {
+            $root = base_path($root);
+        }
+
+        return $root.DIRECTORY_SEPARATOR.$workspace->id;
     }
 
     public function provision(Workspace $workspace): void

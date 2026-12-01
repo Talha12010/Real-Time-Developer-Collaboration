@@ -31,7 +31,7 @@ export function useApi<T>(url: string | null, deps: unknown[] = []) {
                 .finally(() => setLoading(false));
 
             return () => controller.abort();
-            // eslint-disable-next-line react-hooks/exhaustive-deps
+             
         },
         [url],
     );

@@ -59,7 +59,7 @@ class OrganizationPageController extends Controller
                 'name' => $project->name,
                 'slug' => $project->slug,
                 'language' => $project->language,
-                'status' => $project->status?->value,
+                'status' => $project->status,
                 'members_count' => $project->memberships_count,
                 'progress' => $project->progress(),
             ]);

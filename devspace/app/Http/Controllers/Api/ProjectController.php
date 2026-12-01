@@ -120,7 +120,7 @@ class ProjectController extends Controller
             ] : null,
             'language' => $project->language,
             'framework' => $project->framework,
-            'status' => $project->status?->value,
+            'status' => $project->status,
             'repository_url' => $project->repository_url,
             'default_branch' => $project->default_branch,
             'role' => $user->projectRole($project)?->value,

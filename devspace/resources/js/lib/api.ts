@@ -1,6 +1,11 @@
 const csrfToken = (): string =>
     document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? '';
 
+const xsrfCookieToken = (): string => {
+    const match = document.cookie.match(/(?:^|;\s*)XSRF-TOKEN=([^;]*)/);
+    return match ? decodeURIComponent(match[1]) : '';
+};
+
 export class ApiError extends Error {
     status: number;
     errors: Record<string, string[]>;
@@ -41,9 +46,18 @@ async function request<T>(
     const headers: Record<string, string> = {
         Accept: 'application/json',
         'X-Requested-With': 'XMLHttpRequest',
-        'X-CSRF-TOKEN': csrfToken(),
         ...options.headers,
     };
+
+    const token = csrfToken();
+    if (token) {
+        headers['X-CSRF-TOKEN'] = token;
+    } else {
+        const xsrf = xsrfCookieToken();
+        if (xsrf) {
+            headers['X-XSRF-TOKEN'] = xsrf;
+        }
+    }
 
     let payload: BodyInit | undefined;
 
